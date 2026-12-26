@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Better forecast",
+    "expected": "Keep baseline",
+    "input": {
+      "baseline": {
+        "A": 3,
+        "B": 4,
+        "C": 2
+      },
+      "candidate": {
+        "A": 3,
+        "B": 2,
+        "C": 3
+      },
+      "accuracy_delta": 3
+    }
+  },
+  {
+    "title": "One strong block",
+    "expected": "Fragile gain",
+    "input": {
+      "baseline": {
+        "A": 3,
+        "B": 4,
+        "C": 2
+      },
+      "candidate": {
+        "A": 3,
+        "B": 3,
+        "C": 8
+      },
+      "accuracy_delta": 2
+    }
+  },
+  {
+    "title": "Consistent gain",
+    "expected": "Further study",
+    "input": {
+      "baseline": {
+        "A": 3,
+        "B": 4,
+        "C": 2
+      },
+      "candidate": {
+        "A": 4,
+        "B": 6,
+        "C": 4
+      },
+      "accuracy_delta": 2
+    }
+  },
+  {
+    "title": "Mismatched weeks",
+    "expected": "Need paired data",
+    "input": {
+      "baseline": {
+        "A": 3,
+        "B": 4,
+        "C": 2
+      },
+      "candidate": {
+        "A": 5,
+        "B": 6,
+        "D": 2
+      },
+      "accuracy_delta": 4
+    }
+  },
+  {
+    "title": "No difference",
+    "expected": "Keep baseline",
+    "input": {
+      "baseline": {
+        "A": 3,
+        "B": 4,
+        "C": 2
+      },
+      "candidate": {
+        "A": 3,
+        "B": 4,
+        "C": 2
+      },
+      "accuracy_delta": 1
+    }
+  },
+  {
+    "title": "Thin sample",
+    "expected": "Need paired data",
+    "input": {
+      "baseline": {
+        "A": 4,
+        "B": 1
+      },
+      "candidate": {
+        "A": 5,
+        "B": 3
+      },
+      "accuracy_delta": 1
+    }
+  }
+]
