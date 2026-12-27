@@ -8,15 +8,13 @@ I keep the results that made me abandon an idea. Algorithm Lab compares candidat
 
 ## A better forecast can lose the experiment
 
-A smaller forecast error can leave the selected action unchanged or make its consequences worse. Evaluating the two systems on different hours would add another possible explanation.
+In **One strong block**, the candidate wins by six in C, loses by one in B and ties in A. Its mean advantage turns negative when C is left out. A single favorable stretch carries the result.
 
-![Matched data → Predictions → Utility → Decision. Error decreased. Utility fell. Keep the baseline.](docs/decision.svg)
+![The synthetic score differences are zero, minus one and plus six. Removing C changes the mean from plus 1.67 to minus 0.50.](docs/decision.svg)
 
-**Archived comparisons · executable sensitivity study.** The design notes describe the wider project. The public exercise isolates one behavior with sample data. Operational inputs and the wider implementation stay private.
+The [block exercise](cases.json) uses synthetic scores. The archived comparison below used a different sample and evaluation rule. Its [short Python example](https://github.com/Quant-Grade/Quant-Grade/blob/main/examples/algo-training.py) reproduces the score subtraction only. Training inputs and models stay private.
 
-The training collection records what a model predicted, how predictions were evaluated and whether a proposed change improved the decision it was built to support. Those questions can have different answers. A result that failed its original test is often the fastest way to avoid repeating an expensive experiment.
-
-## A concrete comparison
+## The archived comparison · Q4 2025
 
 The archived comparison spans 92 UTC days in the fourth quarter of 2025. One hourly starting point gives 2,208 paired observations. The candidate improved part of the quantity forecast. Under the frozen decision rule its utility was −0.364043, compared with −0.362378 for the baseline. On that scale a higher value was preferable.
 
@@ -35,9 +33,9 @@ The paired difference came to −0.001665. All four stand-alone admission checks
 
 A new study needs a reason the old comparison might change. Examples include an independently selected sample or new evidence available at the decision time. Give the new study its own definition and leave the old result intact. The original sequential research process was parked when the work shifted toward independent paper-agent construction.
 
-## Try the public edition
+## Remove one block at a time
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 6 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![Better forecast — Keep baseline](art/first.svg)
 
@@ -56,7 +54,7 @@ Begin with a higher accuracy score and lower utility. In the next case utility r
 
 This is an illustrative sensitivity check on paired utility scores. The leave-one-out minimum is descriptive and carries no statistical confidence claim.
 
-**Look closer.** Leave out the strongest block of the synthetic sample. Check whether the improvement survives. This sensitivity exercise uses different observations and a different test from the archived study.
+Leave out the strongest block of the synthetic sample. Check whether the improvement survives. This sensitivity exercise uses different observations and a different test from the archived study.
 
 ### Run locally
 
